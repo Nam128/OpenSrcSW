@@ -16,8 +16,11 @@ import org.json.simple.parser.ParseException;
 
 public class main { 
 	private static void main(String[] args) throws ParseException {
-	     String clientId = "LTBZhSmiGtrvjVgWk98G"; //애플리케이션 클라이언트 아이디값"
-	     String clientSecret = "dm4RQu0OWV"; //애플리케이션 클라이언트 시크릿값"
+	     String clientId = System.getenv("NAVER_CLIENT_ID"); //애플리케이션 클라이언트 아이디값"
+	     String clientSecret = System.getenv("NAVER_CLIENT_SECRET"); //애플리케이션 클라이언트 시크릿값"
+	     if (clientId == null || clientId.trim().isEmpty() || clientSecret == null || clientSecret.trim().isEmpty()) {
+	         throw new IllegalStateException("Set NAVER_CLIENT_ID and NAVER_CLIENT_SECRET before running.");
+	     }
 
 	     String text = null;
 	     
